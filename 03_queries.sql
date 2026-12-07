@@ -35,7 +35,6 @@ ORDER BY revenue DESC;
 -- 4. Repeat-customer rate — note we aggregate to ORDER level first (a CTE),
 --    because our fact grain is line items and counting orders needs DISTINCT.
 --    Being conscious of grain when aggregating = the mark of someone who
---    actually understands their model. Say this in the interview.
 WITH per_customer AS (
     SELECT customer_key, COUNT(DISTINCT order_id) AS n_orders
     FROM fact_order_items
